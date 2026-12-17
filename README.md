@@ -1,8 +1,10 @@
 # uvtask
-Drop-in uvloop extension delievers task objects with better performance. It is a library that is coming soon.
+Drop-in [uvloop](https://github.com/MagicStack/uvloop) extension delivers task objects with better performance. 
+It is a new python library that is coming soon. It will use a couple lengthly workarounds to get `uvloop.loop` 
+to compile with uvtask in the meantime until uvloop gains better support for cython exposure.
 
 
-## How does it function? 
+## How does it function?
 uvloop's internal `UVIdle` can be used instead of allocating a bunch of temporary handles
 on every asynchronous coroutine step which results in faster asynchronous code over all.
 
