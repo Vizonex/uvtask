@@ -1,7 +1,14 @@
 # uvtask
 Drop-in [uvloop](https://github.com/MagicStack/uvloop) extension delivers task objects with better performance. 
-It is a new python library that is coming soon. It will use a couple lengthly workarounds to get `uvloop.loop` 
-to compile with uvtask in the meantime until uvloop gains better support for cython exposure.
+It is a new python library that is coming soon. 
+
+## How will it compile?
+It will use a couple lengthily workarounds to get `uvloop.loop`  to compile with uvtask in the meantime until 
+uvloop gains better support for cython exposure. For now it will use the new windows fork I made for 
+[uvloop](https://github.com/Vizonex/uvloop/tree/win) until the uvloop maintainers can get around to merging 
+windows support into uvloop itself, as for what doesn't work (C Headers and stuff that is uvloop related is 
+being moved here so that my project at least compiles for now) all of these items buys me time to prepare 
+the library as well as test it until everything else is in place :)
 
 
 ## How does it function?
