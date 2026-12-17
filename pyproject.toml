@@ -1,0 +1,19 @@
+[project]
+name = "uvtask"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Vizonex", email = "VizonexBusiness@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "uvloop",
+]
+
+[build-system]
+requires = ["setuptools>=61", "uvloop @ git+https://github.com/Vizonex/uvloop@win"]
+build-backend = "setuptools.build_meta"
+
+[tool.uv.sources]
+uvloop = { git = "https://github.com/Vizonex/uvloop", rev = "win" }
