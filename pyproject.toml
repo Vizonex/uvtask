@@ -8,11 +8,11 @@ authors = [
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "uvloop",
+    "uvloop @ git+https://github.com/Vizonex/uvloop@win",
 ]
 
 [build-system]
-requires = ["setuptools>=61", "uvloop @ git+https://github.com/Vizonex/uvloop@win"]
+requires = ["setuptools>=61", "cython", "uvloop @ git+https://github.com/Vizonex/uvloop@win"]
 build-backend = "setuptools.build_meta"
 
 [tool.uv.sources]
