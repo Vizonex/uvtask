@@ -201,7 +201,7 @@ cdef class UVTask(Future):
                 context['source_traceback'] = self._source_traceback
             self.__loop.call_exception_handler(context)
         # stop the handle (if running) and close it...
-        self.__idle_stop()
+        self.idle.stop()
         self.idle._close()
         super().__del__()
 
@@ -392,21 +392,21 @@ cdef class UVTask(Future):
             else:
                 # set the result and stop the loop.
                 Future.set_result(self, exc.value)
-                self.__idle_stop()
+                self.idle.stop()
 
         except CancelledError as exc:
             self._cancelled_exc = exc
             self._step_arg = exc
-            self.__idle_stop()
+            self.idle.stop()
             Future.cancel(self)
 
         except (KeyboardInterrupt, SystemExit) as exc:
-            self.__idle_stop()
+            self.idle.stop()
             Future.set_exception(self, exc)
             raise
 
         except BaseException as exc:
-            self.__idle_stop()
+            self.idle.stop()
             Future.set_exception(self, exc)
             return
         else:
