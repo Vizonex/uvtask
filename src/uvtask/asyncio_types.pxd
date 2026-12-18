@@ -14,12 +14,18 @@ typedef enum fut_state FutureState;
         STATE_FINISHED = 2
 
     ctypedef struct FutureObj:
+        FutureState fut_state
         pass
 
     ctypedef struct TaskObj:
         pass
 
+    # XXX: I'm using a broken and abandoned vs-code tool that
+    # helps me read these items called cyright if you see
+    # many ignore thingies, now you know.
     ctypedef extern class _asyncio.Future [object FutureObj]: # type: ignore 
+        cdef: # type: ignore
+            FutureState _state "fut_state" # type: ignore
         pass # type: ignore
 
     ctypedef extern class _asyncio.Task [object TaskObj]: # type: ignore

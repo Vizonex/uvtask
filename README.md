@@ -2,8 +2,8 @@
 Drop-in [uvloop](https://github.com/MagicStack/uvloop) extension delivers task objects with better performance. 
 It is a new python library that is coming soon. 
 
-## How will it compile?
-It will use a couple lengthily workarounds to get `uvloop.loop`  to compile with uvtask in the meantime until 
+## How does it compile?
+It complies with a couple lengthily workarounds to get `uvloop.loop`  to compile with uvtask in the meantime until 
 uvloop gains better support for cython exposure. For now it will use the new windows fork I made for 
 [uvloop](https://github.com/Vizonex/uvloop/tree/win) until the uvloop maintainers can get around to merging 
 windows support into uvloop itself, as for what doesn't work (C Headers and stuff that is uvloop related is 
@@ -18,6 +18,33 @@ on every asynchronous coroutine step which results in faster asynchronous code o
 ![Alt text](UVIdle-Graph.png)
 
 
+
+## How to use
+Loop factory setup features coming soon, I'm getting close...
+
+```python
+import asyncio
+
+import uvloop
+
+from uvtask import UVTask
+
+
+async def work():
+    await asyncio.sleep(0.1)
+    return 1
+
+async def run():
+    i = UVTask(work())
+    print(i)
+    result = await i
+    print(result)
+
+
+if __name__ == "__main__":
+    uvloop.run(run())
+```
+
 ### Can this be used with other eventloops?
 
 No, it's mostly going to be a uvloop exclusive quirk (unless you subclassed off uvloop's 
@@ -25,4 +52,6 @@ internal `Loop` object) but it's a useful extension that I plan to experiment ar
 and then possibly put back into uvloop itself later on like how [winloop](https://github.com/Vizonex/winloop) 
 was a temporary project for testing windows support and is now in process of being put 
 back into uvloop.
+
+
 
