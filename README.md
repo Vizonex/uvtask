@@ -21,7 +21,7 @@ on every asynchronous coroutine step which results in faster asynchronous code o
 
 Performance can varies from project to project. `UVTask` is better suited at the moment for handling background noise because `uvloop.Loop._on_idle` takes the spotlight first by draining all of the ready handles perhaps if the logic were changed such as limiting the amount of ready handles that can be fired each time, Then  `UVTask` would beat the normal `Task` object in benchmarks, currently they are around even with a couple milliseconds being given to the standard Task object.
 
-However `UVTask` could be better suited for cleaning up some of the bigger memory footprints at your code might leave behind and if you know that you asynchronous funcitons you plan to run have a larger lifespan.
+However `UVTask` could be better suited for cleaning up some of the bigger memory footprints at your code might leave behind and if you know that your asynchronous funcitons have a longer lifespan.
 
 
 ## How to use
