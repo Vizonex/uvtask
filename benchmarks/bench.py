@@ -39,8 +39,15 @@ def uvtask_factory(loop, coro, **kw):
 
 if __name__ == "__main__":
     for name, factory in [
-        ("asyncio.Task (default)", default_task_factory),
-        ("UVTask", uvtask_factory),
+        ("asyncio.Task (sleep0_once)", default_task_factory),
+        ("UVTask (sleep0_once)", uvtask_factory),
     ]:
         dt = run_with_factory(factory, sleep0_once, N)
+        print(f"{name}: {N/dt:,.0f} steps/s  ({dt:.3f}s)")
+
+    for name, factor in [
+        ("asyncio.Task (noop)", default_task_factory),
+        ("UVTask (noop)", uvtask_factory),
+    ]:
+        dt = run_with_factory(factory, noop, N)
         print(f"{name}: {N/dt:,.0f} steps/s  ({dt:.3f}s)")

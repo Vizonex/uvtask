@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [build-system]
-requires = ["setuptools>=61", "cython", "uvloop @ git+https://github.com/Vizonex/uvloop@win"]
+requires = ["setuptools>=61", "cython", "uvloop @ git+https://github.com/Vizonex/uvloop@win", "aiocapi>=0.1.1"]
 build-backend = "setuptools.build_meta"
 
 [tool.uv.sources]
